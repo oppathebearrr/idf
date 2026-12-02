@@ -14,7 +14,6 @@ import {
 } from 'wouter';
 import CardSecurityApp from '@/card-security/CardSecurityApp';
 import ReportFraudApp from '@/report-fraud/ReportFraudApp';
-import { AccessGate } from '@/components/AccessGate';
 import { GovernmentResourcesBanner } from '@/components/GovernmentResourcesBanner';
 
 const queryClient = new QueryClient();
@@ -350,11 +349,9 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <AccessGate>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-            <Router />
-          </WouterRouter>
-        </AccessGate>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+  <Router />
+</WouterRouter>
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>
